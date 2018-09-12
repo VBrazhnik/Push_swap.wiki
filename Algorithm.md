@@ -31,15 +31,15 @@ During markup, we have to decide which elements we will keep in stack A. Other e
 
 We try to keep in stack A as many elements as possible in chosen mode.
 
-At this step we have to find `markup_head` and also create a markup with selected `markup_head` and in given markup mode. `markup_head` is a start element for markup.
+At this step we have to find `markup_head` and also make a markup with selected `markup_head` and in given markup mode. `markup_head` is a start element for markup.
 
-To find `markup_head` we make a markup with each element in the stack and then assigned as `markup_head` that element which will keep the biggest number of element in stack A.
+To find `markup_head` we make a markup with each element in the stack and then assign as `markup_head` that element which will keep the biggest number of element in stack A.
 
 If two elements have the same result, as a `markup_head` will be chosen element with smaller index.
 
 #### `greater than` markup mode
 
-Starting from `markup_head` each one element must be greater than previous. Elements that are not satisfied this statement will be moved to the stack B.
+Starting from `markup_head` each element must be greater than previous. Elements that are not satisfied this statement will be moved to the stack B.
 
 _Example_
 
@@ -69,7 +69,6 @@ Number|Index|Keep in Stack A
 210815|5|`true`
 121|3|`false`
 
-
 #### `by index` markup mode
 
 Starting from `markup_head` each one element must have index greater by 1 than index in previous element. Elements that are not satisfied this statement will be moved to the stack B.
@@ -93,7 +92,7 @@ Number|Index|Keep in Stack A
 **Pseudocode**
 
 ```
-WHILE stack A have elements with "false" value in "Keep in Stack A" field
+WHILE stack A has elements with "false" value in "Keep in Stack A" field
       IF sa (swap a) is needed
             perform sa (swap a) command
             update markup
@@ -105,13 +104,13 @@ WHILE stack A have elements with "false" value in "Keep in Stack A" field
 
 #### How to check that `sa (swap a)` is needed?
 
-You have to do `sa (swap a)` and then redo markup. We only have to update markup with chosen at previous steps parameters (as `markup_head`).
+You have to do `sa (swap a)` and then remake markup. We only have to update markup with chosen at previous steps parameters (as `markup_head`).
 
 Then we have to compare how many elements will be kept in stack A with performed `sa (swap a)` and without it.
 
 If after performing `sa (swap a)` more elements will be kept, it means that there is a reason to do it.
 
-After all we have to undo `sa (swap a)` and return result of our calculation.
+After all we have to undo `sa (swap a)` and return result of our calculations.
 
 ### Part III: From Stack B to Stack A
 
@@ -126,7 +125,7 @@ WHILE stack B is not empty
 
 ### How to choose element in stack B for moving to stack A?
 
-We have to calculate have many commands we need to perform for moving element from stack B to the top of its stack and have many commands we need to perform for moving suitable element from stack A to the top of its stack.
+We have to calculate how many commands we need to perform for moving element from stack B to the top of its stack and how many commands we need to perform for moving suitable element from stack A to the top of its stack.
 
 We have to calculate this value for each element in stack B and then choose element with the smallest calculated value and move it to stack A.
 
