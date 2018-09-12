@@ -110,7 +110,7 @@ Then we have to compare how many elements will be kept in stack A with performed
 
 If after performing `sa (swap a)` more elements will be kept, it means that there is a reason to do it.
 
-After all we have to undo `sa (swap a)` and return result of our calculations.
+After all we have to unmake `sa (swap a)` and return result of our calculations.
 
 ### Part III: From Stack B to Stack A
 
