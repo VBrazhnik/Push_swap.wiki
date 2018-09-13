@@ -33,7 +33,7 @@ We try to keep in stack A as many elements as possible in chosen mode.
 
 At this step we have to find `markup_head` and also make a markup with selected `markup_head` and in given markup mode. `markup_head` is a start element for markup.
 
-To find `markup_head` we make a markup with each element in the stack and then assign as `markup_head` that element which will keep the biggest number of element in stack A.
+To find `markup_head` we make a markup with each element in the stack and then assign as `markup_head` that element which will keep the biggest number of elements in stack A.
 
 If two elements have the same result, as a `markup_head` will be chosen element with smaller index.
 
@@ -99,12 +99,12 @@ WHILE stack A has elements with "false" value in "Keep in Stack A" field
       ELSE IF head element of stack A has "false" value in "Keep in Stack A" field
             perform pb (push b) command
       ELSE
-            perform ra (reverse a) command
+            perform ra (rotate a) command
 ```
 
 #### How to check that `sa (swap a)` is needed?
 
-You have to do `sa (swap a)` and then remake markup. We only have to update markup with chosen at previous steps parameters (as `markup_head`).
+You have to perform `sa (swap a)` and then remake markup. We only have to update markup with chosen at previous steps parameters (as `markup_head`).
 
 Then we have to compare how many elements will be kept in stack A with performed `sa (swap a)` and without it.
 
